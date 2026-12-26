@@ -1,5 +1,6 @@
 """Give a task to the Claude Code on this computer, in a temporary copy of the project."""
 
+import re
 import shutil
 import subprocess
 import tempfile
@@ -64,4 +65,4 @@ def run_task(job: dict, allow_commands: bool, timeout: int) -> dict:
     if len(changes) > LIMIT:
         changes = changes[:LIMIT] + "\n... cut here, the changes are longer"
     return {"ok": process.returncode == 0, "source": job["source"], "task": job["task"], "summary": summary,
-            "answer": hide_secrets(answer.decode("utf-8", "replace")).strip(), "changes": changes}
+            "answer": hide_secrets(re.sub(r"\r+\n", "\n", answer.decode("utf-8", "replace"))).strip(), "changes": changes}
