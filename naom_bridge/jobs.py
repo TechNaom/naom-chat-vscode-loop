@@ -4,6 +4,7 @@ A job names a public repo, and either a guide to check or a task for the Claude 
 Nothing runs until the person here has read it and said yes.
 """
 
+import hashlib
 import json
 import re
 import secrets
@@ -19,7 +20,7 @@ ALLOWED = {"source", "guide", "section", "ref", "task"}
 
 def _git(*args, cwd=None) -> str:
     try:
-        done = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        done = subprocess.run(["git", "-c", "core.longpaths=true", *args], cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     except FileNotFoundError:
         raise GuideError("Git is needed for jobs. Get it from https://git-scm.com") from None
     if done.returncode:
@@ -35,7 +36,9 @@ def sync(repo: str):
         address = f"https://github.com/{repo}.git"
     else:
         raise GuideError("Write the jobs repo as OWNER/REPO")
-    folder = HOME / "jobs" / re.sub(r"[^\w.-]+", "_", repo)
+    # A short name, because Windows does not like long paths
+    short = re.sub(r"[^\w-]+", "-", Path(repo).name)[:30]
+    folder = HOME / "jobs" / f"{short}-{hashlib.sha256(repo.encode()).hexdigest()[:8]}"
     if (folder / ".git").exists():
         if _git("ls-remote", "--heads", "origin", cwd=folder).strip():  # a new repo has nothing to pull yet
             branch = _git("branch", "--show-current", cwd=folder).strip()

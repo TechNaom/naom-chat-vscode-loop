@@ -25,7 +25,7 @@ def task_question(job: dict, allow_commands: bool) -> str:
 
 def _git(project: Path, *args) -> str:
     done = subprocess.run(["git", "-c", "user.name=naom-bridge", "-c", "user.email=naom-bridge@localhost",
-                           "-c", "core.autocrlf=false", *args],
+                           "-c", "core.autocrlf=false", "-c", "core.longpaths=true", *args],
                           cwd=project, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if done.returncode:
         raise GuideError(f"git {args[0]} did not work: {done.stderr.strip()[-300:]}")
