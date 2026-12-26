@@ -143,6 +143,8 @@ Do step 1 first. Then type these inside Claude Code:
 
 Restart Claude Code and say: *"Check my README and fix what fails."*
 
+If a project has no guide yet, say: *"Write a how-to-use guide for this project."*
+
 ## 7. Update
 
 ```bash

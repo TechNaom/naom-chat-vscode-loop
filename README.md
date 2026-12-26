@@ -50,7 +50,7 @@ No step failed, but some need you to look at them
 
 - **A command**, in any terminal.
 - **An MCP server**, for any AI app that supports MCP.
-- **A Claude Code plugin**, which is the MCP server plus a skill for fixing guides.
+- **A Claude Code plugin**, which is the MCP server plus skills that write, check and fix guides.
 
 ## Safety, please read
 
