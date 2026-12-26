@@ -9,6 +9,7 @@ import json
 import re
 import secrets
 import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -24,8 +25,36 @@ def _git(*args, cwd=None) -> str:
     except FileNotFoundError:
         raise GuideError("Git is needed for jobs. Get it from https://git-scm.com") from None
     if done.returncode:
-        raise GuideError(f"git {args[0]} did not work: {done.stderr.strip()[-300:]}")
+        command = next(a for i, a in enumerate(args) if a != "-c" and (i == 0 or args[i - 1] != "-c"))
+        raise GuideError(f"git {command} did not work: {done.stderr.strip()[-300:]}")
     return done.stdout
+
+
+def _identity(folder) -> list:
+    """A name for the commits, only when Git on this computer has none."""
+    known = subprocess.run(["git", "config", "user.email"], cwd=folder, capture_output=True, text=True).stdout.strip()
+    return [] if known else ["-c", "user.name=naom-chat-vscode-loop", "-c", "user.email=naom-chat-vscode-loop@localhost"]
+
+
+def _commit(folder, message: str):
+    _git(*_identity(folder), "commit", "--quiet", "-m", message, cwd=folder)
+
+
+def _pull(folder):
+    branch = _git("branch", "--show-current", cwd=folder).strip()
+    _git(*_identity(folder), "pull", "--rebase", "--quiet", "origin", branch, cwd=folder)
+    return branch
+
+
+def _finish_earlier(folder):
+    """Send what an earlier run saved but could not send."""
+    if _git("status", "--porcelain", cwd=folder).strip():
+        _git("add", "--all", cwd=folder)
+        _commit(folder, "Send what an earlier run saved")
+    branch = _pull(folder)
+    if _git("rev-list", f"origin/{branch}..HEAD", cwd=folder).strip():
+        _git("push", "--quiet", "origin", "HEAD", cwd=folder)
+        print("Sent what an earlier run had saved.", file=sys.stderr)
 
 
 def sync(repo: str):
@@ -41,8 +70,7 @@ def sync(repo: str):
     folder = HOME / "jobs" / f"{short}-{hashlib.sha256(repo.encode()).hexdigest()[:8]}"
     if (folder / ".git").exists():
         if _git("ls-remote", "--heads", "origin", cwd=folder).strip():  # a new repo has nothing to pull yet
-            branch = _git("branch", "--show-current", cwd=folder).strip()
-            _git("pull", "--rebase", "--quiet", "origin", branch, cwd=folder)
+            _finish_earlier(folder)
     else:
         folder.parent.mkdir(parents=True, exist_ok=True)
         _git("clone", "--quiet", address, str(folder))
@@ -114,12 +142,11 @@ def report_text(report: dict) -> str:
 def _save(folder, what: str, message: str):
     """Commit and push, also when the other side has added something meanwhile."""
     _git("add", what, cwd=folder)
-    _git("commit", "--quiet", "-m", message, cwd=folder)
+    _commit(folder, message)
     try:
         _git("push", "--quiet", "origin", "HEAD", cwd=folder)
     except GuideError:
-        branch = _git("branch", "--show-current", cwd=folder).strip()
-        _git("pull", "--rebase", "--quiet", "origin", branch, cwd=folder)
+        _pull(folder)
         _git("push", "--quiet", "origin", "HEAD", cwd=folder)
 
 

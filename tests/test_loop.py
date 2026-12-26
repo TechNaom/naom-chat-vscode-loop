@@ -192,6 +192,36 @@ def test_guide_job_goes_out_and_result_comes_back(project, queue):
     assert jobs.waiting(jobs.sync(queue)) == []
 
 
+@pytest.fixture
+def no_git_name(tmp_path, monkeypatch):
+    """A computer where nobody has told Git their name."""
+    config = tmp_path / "gitconfig"
+    config.write_text("[user]\n\tuseConfigOnly = true\n")
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(config))
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    for name in ("AUTHOR", "COMMITTER"):
+        monkeypatch.delenv(f"GIT_{name}_NAME", raising=False)
+        monkeypatch.delenv(f"GIT_{name}_EMAIL", raising=False)
+    monkeypatch.delenv("EMAIL", raising=False)
+
+
+def test_result_is_sent_when_git_has_no_name(queue, no_git_name):
+    name = jobs.send_job(queue, {"source": "a/b"})
+    jobs.send_result(jobs.sync(queue), name, {"summary": "Done"})
+    assert "Done" in jobs.read_result(queue, name)
+
+
+def test_a_result_saved_but_not_sent_goes_out_next_time(queue, no_git_name, tmp_path):
+    name = jobs.send_job(queue, {"source": "a/b"})
+    folder = jobs.sync(queue)
+    (folder / "results").mkdir()
+    (folder / "results" / f"{name}.json").write_text("{}")
+    git("add", "results", cwd=folder)  # an older version stopped here
+    jobs.sync(queue)
+    git("clone", queue, str(tmp_path / "other"), cwd=tmp_path)
+    assert (tmp_path / "other" / "results" / f"{name}.json").exists()
+
+
 def test_a_brand_new_empty_jobs_repo_works(queue, tmp_path):
     empty = tmp_path / "empty.git"
     git("init", "--bare", "-b", "main", str(empty), cwd=tmp_path)
