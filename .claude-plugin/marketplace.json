@@ -1,0 +1,16 @@
+{
+  "name": "naom-bridge",
+  "owner": {
+    "name": "TechNaom AI R&D Lab"
+  },
+  "metadata": {
+    "description": "Lets an AI agent get work done on your own computer: leave a task or a guide check, say yes, and read the answer."
+  },
+  "plugins": [
+    {
+      "name": "naom-bridge",
+      "source": "./",
+      "description": "Lets an AI agent get work done on your own computer: leave a task or a guide check, say yes, and read the answer."
+    }
+  ]
+}

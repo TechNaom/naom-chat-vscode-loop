@@ -1,0 +1,28 @@
+{
+  "name": "naom-bridge",
+  "displayName": "Naom Bridge",
+  "version": "0.1.0",
+  "description": "Lets an AI agent get work done on your own computer: leave a task or a guide check, say yes, and read the answer.",
+  "author": {
+    "name": "Manohar Papasani",
+    "url": "https://github.com/TechNaom"
+  },
+  "homepage": "https://github.com/TechNaom/naom-bridge",
+  "repository": "https://github.com/TechNaom/naom-bridge",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "automation",
+    "agents",
+    "documentation",
+    "testing"
+  ],
+  "mcpServers": {
+    "naom-bridge": {
+      "command": "naom-bridge",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "naom-bridge"
+description = "Let an AI agent in the cloud get work done on your own computer, with your yes."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Manohar Papasani" }]
+dependencies = ["mcp>=2,<3"]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+naom-bridge = "naom_bridge.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/TechNaom/naom-bridge"
+
+[tool.setuptools]
+packages = ["naom_bridge"]
+
+[tool.setuptools.dynamic]
+version = { attr = "naom_bridge.__version__" }
