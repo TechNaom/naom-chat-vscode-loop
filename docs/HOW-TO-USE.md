@@ -36,7 +36,7 @@ If Windows says it is not recognized, use `python -m naom_bridge.cli` in place o
 
 **One time**
 
-1. On GitHub, create a new **private** repo for jobs, such as `my-jobs`. Tick **Add a README file**, so it is not empty.
+1. On GitHub, create a new **private** repo for jobs, such as `my-jobs`.
 2. On your computer, install [Git](https://git-scm.com) and sign in to GitHub once.
 3. Install [Claude Code](https://code.claude.com) and sign in, if you want to send tasks.
 4. Give your cloud agent write access to that one repo.

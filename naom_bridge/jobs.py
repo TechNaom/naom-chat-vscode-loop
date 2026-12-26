@@ -9,6 +9,7 @@ import re
 import secrets
 import subprocess
 import time
+from pathlib import Path
 
 from .check import HOME, as_markdown
 from .source import GuideError
@@ -28,12 +29,17 @@ def _git(*args, cwd=None) -> str:
 
 def sync(repo: str):
     """Get the newest jobs. Uses the Git sign-in this computer already has."""
-    if not re.fullmatch(r"[\w.-]+/[\w.-]+", repo) and "/" not in repo:
+    if Path(repo).is_dir():  # a repo in a folder, for example on a shared drive
+        address = repo
+    elif re.fullmatch(r"[\w.-]+/[\w.-]+", repo):
+        address = f"https://github.com/{repo}.git"
+    else:
         raise GuideError("Write the jobs repo as OWNER/REPO")
-    address = f"https://github.com/{repo}.git" if re.fullmatch(r"[\w.-]+/[\w.-]+", repo) else repo
     folder = HOME / "jobs" / re.sub(r"[^\w.-]+", "_", repo)
     if (folder / ".git").exists():
-        _git("pull", "--rebase", "--quiet", cwd=folder)
+        if _git("ls-remote", "--heads", "origin", cwd=folder).strip():  # a new repo has nothing to pull yet
+            branch = _git("branch", "--show-current", cwd=folder).strip()
+            _git("pull", "--rebase", "--quiet", "origin", branch, cwd=folder)
     else:
         folder.parent.mkdir(parents=True, exist_ok=True)
         _git("clone", "--quiet", address, str(folder))
@@ -109,7 +115,8 @@ def _save(folder, what: str, message: str):
     try:
         _git("push", "--quiet", "origin", "HEAD", cwd=folder)
     except GuideError:
-        _git("pull", "--rebase", "--quiet", cwd=folder)
+        branch = _git("branch", "--show-current", cwd=folder).strip()
+        _git("pull", "--rebase", "--quiet", "origin", branch, cwd=folder)
         _git("push", "--quiet", "origin", "HEAD", cwd=folder)
 
 

@@ -192,6 +192,15 @@ def test_guide_job_goes_out_and_result_comes_back(project, queue):
     assert jobs.waiting(jobs.sync(queue)) == []
 
 
+def test_a_brand_new_empty_jobs_repo_works(queue, tmp_path):
+    empty = tmp_path / "empty.git"
+    git("init", "--bare", "-b", "main", str(empty), cwd=tmp_path)
+    assert jobs.waiting(jobs.sync(str(empty))) == [] == jobs.waiting(jobs.sync(str(empty)))
+    first = jobs.send_job(str(empty), {"source": "TechNaom/demo"})
+    second = jobs.send_job(str(empty), {"source": "TechNaom/demo"})
+    assert [name for name, _ in jobs.waiting(jobs.sync(str(empty)))] == sorted([first, second])
+
+
 def test_bad_jobs_are_refused(queue):
     for bad in ({"source": "TechNaom/demo", "command": "rm -rf /"}, {"source": "C:/Users"}, {"source": "a/b", "task": "x", "guide": "y"}):
         with pytest.raises(GuideError):
