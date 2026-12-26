@@ -1,4 +1,4 @@
-# How to use naom-bridge
+# How to use naom-chat-vscode-loop
 
 About 15 minutes the first time.
 
@@ -11,7 +11,7 @@ About 15 minutes the first time.
 3. Paste this and press Enter:
 
 ```powershell
-python -m pip install https://github.com/TechNaom/naom-bridge/archive/refs/heads/main.zip
+python -m pip install https://github.com/TechNaom/naom-chat-vscode-loop/archive/refs/heads/main.zip
 ```
 
 **On Mac or Linux**
@@ -19,18 +19,18 @@ python -m pip install https://github.com/TechNaom/naom-bridge/archive/refs/heads
 Open Terminal and paste these one by one. In a new Terminal later, run the `source` line again first.
 
 ```bash
-python3 -m venv ~/naom-bridge
-source ~/naom-bridge/bin/activate
-pip install https://github.com/TechNaom/naom-bridge/archive/refs/heads/main.zip
+python3 -m venv ~/naom-chat-vscode-loop
+source ~/naom-chat-vscode-loop/bin/activate
+pip install https://github.com/TechNaom/naom-chat-vscode-loop/archive/refs/heads/main.zip
 ```
 
 **Check that it works**
 
 ```bash
-naom-bridge --version
+naom-chat-vscode-loop --version
 ```
 
-If Windows says it is not recognized, use `python -m naom_bridge.cli` in place of `naom-bridge`.
+If Windows says it is not recognized, use `python -m naom_chat_vscode_loop.cli` in place of `naom-chat-vscode-loop`.
 
 ## 2. Connect your computer to an AI agent
 
@@ -43,12 +43,12 @@ If Windows says it is not recognized, use `python -m naom_bridge.cli` in place o
 
 **Each time**
 
-1. Ask the agent for a job: *"Leave a naom-bridge job in OWNER/my-jobs: in TechNaom/naom-scraper, find why the Windows steps fail."*
+1. Ask the agent for a job: *"Leave a naom-chat-vscode-loop job in OWNER/my-jobs: in TechNaom/naom-scraper, find why the Windows steps fail."*
 2. On your computer, run this and leave the window open:
 
 <!-- guide-check: skip -->
 ```bash
-naom-bridge jobs OWNER/my-jobs --watch
+naom-chat-vscode-loop jobs OWNER/my-jobs --watch
 ```
 
 3. Read the job it shows. Type `yes` to run it, or press Enter to say no.
@@ -58,7 +58,7 @@ naom-bridge jobs OWNER/my-jobs --watch
 
 <!-- guide-check: skip -->
 ```bash
-naom-bridge jobs OWNER/my-jobs --allow-commands
+naom-chat-vscode-loop jobs OWNER/my-jobs --allow-commands
 ```
 
 **What the agent writes.** A job is a small file in the `jobs` folder. An agent without this tool can write it by hand:
@@ -73,8 +73,8 @@ You can send a job from a terminal too:
 
 <!-- guide-check: skip -->
 ```bash
-naom-bridge send OWNER/my-jobs TechNaom/naom-scraper --task "List the Windows steps that could fail"
-naom-bridge result OWNER/my-jobs JOB-NAME
+naom-chat-vscode-loop send OWNER/my-jobs TechNaom/naom-scraper --task "List the Windows steps that could fail"
+naom-chat-vscode-loop result OWNER/my-jobs JOB-NAME
 ```
 
 ## 3. Check a guide on your computer
@@ -82,17 +82,17 @@ naom-bridge result OWNER/my-jobs JOB-NAME
 See the commands first. This runs nothing:
 
 ```bash
-naom-bridge list TechNaom/llm-evaluation-for-everyone --section "how to use"
+naom-chat-vscode-loop list TechNaom/llm-evaluation-for-everyone --section "how to use"
 ```
 
 Now run them. It shows the commands and waits for you to type `yes`:
 
 <!-- guide-check: skip -->
 ```bash
-naom-bridge check TechNaom/llm-evaluation-for-everyone --section "how to use"
+naom-chat-vscode-loop check TechNaom/llm-evaluation-for-everyone --section "how to use"
 ```
 
-For a project on your computer, use its folder: `naom-bridge check C:\projects\my-app`
+For a project on your computer, use its folder: `naom-chat-vscode-loop check C:\projects\my-app`
 
 | Option | What it does |
 | --- | --- |
@@ -121,7 +121,7 @@ Most apps that support MCP have a settings file for servers. Add this:
 ```json
 {
   "mcpServers": {
-    "naom-bridge": { "command": "naom-bridge", "args": ["mcp"] }
+    "naom-chat-vscode-loop": { "command": "naom-chat-vscode-loop", "args": ["mcp"] }
   }
 }
 ```
@@ -130,15 +130,15 @@ Restart the app and say: *"Check the README of TechNaom/llm-evaluation-for-every
 
 If your app cannot show that question, nothing runs. It gives you the command to type yourself.
 
-On Mac or Linux, if the app cannot find the program, use the full path that `which naom-bridge` shows.
+On Mac or Linux, if the app cannot find the program, use the full path that `which naom-chat-vscode-loop` shows.
 
 ## 6. Use it as a Claude Code plugin
 
 Do step 1 first. Then type these inside Claude Code:
 
 ```text
-/plugin marketplace add TechNaom/naom-bridge
-/plugin install naom-bridge@naom-bridge
+/plugin marketplace add TechNaom/naom-chat-vscode-loop
+/plugin install naom-chat-vscode-loop@naom-chat-vscode-loop
 ```
 
 Restart Claude Code and say: *"Check my README and fix what fails."*
@@ -148,7 +148,7 @@ If a project has no guide yet, say: *"Write a how-to-use guide for this project.
 ## 7. Update
 
 ```bash
-python -m pip install --upgrade --force-reinstall --no-deps https://github.com/TechNaom/naom-bridge/archive/refs/heads/main.zip
+python -m pip install --upgrade --force-reinstall --no-deps https://github.com/TechNaom/naom-chat-vscode-loop/archive/refs/heads/main.zip
 ```
 
-Stuck? [Open an issue](https://github.com/TechNaom/naom-bridge/issues) with your command and the message you saw.
+Stuck? [Open an issue](https://github.com/TechNaom/naom-chat-vscode-loop/issues) with your command and the message you saw.

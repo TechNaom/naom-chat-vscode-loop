@@ -25,7 +25,7 @@ def task_question(job: dict, allow_commands: bool) -> str:
 
 
 def _git(project: Path, *args) -> str:
-    done = subprocess.run(["git", "-c", "user.name=naom-bridge", "-c", "user.email=naom-bridge@localhost",
+    done = subprocess.run(["git", "-c", "user.name=naom-chat-vscode-loop", "-c", "user.email=naom-chat-vscode-loop@localhost",
                            "-c", "core.autocrlf=false", "-c", "core.longpaths=true", *args],
                           cwd=project, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if done.returncode:
@@ -42,7 +42,7 @@ def run_task(job: dict, allow_commands: bool, timeout: int) -> dict:
     command = [claude, "-p", "--permission-mode", "acceptEdits"]
     if allow_commands:
         command += ["--allowedTools", "Bash,PowerShell"]
-    with tempfile.TemporaryDirectory(prefix="naom-bridge-", ignore_cleanup_errors=True) as folder:
+    with tempfile.TemporaryDirectory(prefix="ncvl-", ignore_cleanup_errors=True) as folder:
         project = copy_project(job["source"], Path(folder).resolve(), job.get("ref", ""))
         _git(project, "init", "--quiet")
         _git(project, "add", "--all")

@@ -117,7 +117,7 @@ def run_steps(steps: list, project: Path, timeout: int = 300, system: str = "", 
     env["PYTHONIOENCODING"] = "utf-8"
     env.pop("PYTHONPATH", None)
     if any(re.match(r"\s*(python|pip)", s.command) and not s.skip for s in steps):
-        _own_python(project.parent / "naom-bridge-python", env)
+        _own_python(project.parent / "ncvl-python", env)
     for step in steps:
         base = dict(number=step.number, command=step.command, line=step.line, heading=step.heading)
         if step.skip or stopped:

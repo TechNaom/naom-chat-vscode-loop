@@ -12,14 +12,14 @@ from .guide import read_steps, this_system
 from .runner import as_dict, run_steps, summary
 from .source import GuideError, copy_project, find_guide
 
-HOME = Path.home() / ".naom-bridge"
+HOME = Path.home() / ".naom-chat-vscode-loop"
 MARK = {"passed": "✅", "failed": "❌", "needs you": "✋", "still running": "⏳", "skipped": "➖", "not reached": "➖"}
 
 
 @contextmanager
 def prepared(source: str, guide: str = "", section: str = "", ref: str = ""):
     """Give a clean copy of the project and the steps found in its guide."""
-    with tempfile.TemporaryDirectory(prefix="naom-bridge-", ignore_cleanup_errors=True) as folder:
+    with tempfile.TemporaryDirectory(prefix="ncvl-", ignore_cleanup_errors=True) as folder:
         project = copy_project(source, Path(folder).resolve(), ref)
         path = find_guide(project, guide)
         steps = read_steps(path.read_text(encoding="utf-8", errors="replace"), section=section)

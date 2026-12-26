@@ -1,4 +1,4 @@
-"""The naom-bridge command."""
+"""The naom-chat-vscode-loop command."""
 
 import argparse
 import json
@@ -36,7 +36,7 @@ def _list(a) -> int:
 def _run(a) -> int:
     with prepared(a.source, a.guide, a.section, a.ref) as (project, guide, steps):
         if not any(not s.skip for s in steps):
-            raise GuideError("Nothing to run on this system. See the list with: naom-bridge list")
+            raise GuideError("Nothing to run on this system. See the list with: naom-chat-vscode-loop list")
         if not a.yes and not _ask(question(a.source, guide, steps, project)):
             print("Nothing was run.")
             return 2
@@ -110,7 +110,7 @@ def main(argv=None) -> int:
     for stream in (sys.stdout, sys.stderr):  # Windows screens often cannot show some signs without this
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
-    p = argparse.ArgumentParser(prog="naom-bridge", description="Let a cloud AI agent get work done on this computer, with your yes.")
+    p = argparse.ArgumentParser(prog="naom-chat-vscode-loop", description="Let a cloud AI agent get work done on this computer, with your yes.")
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="action", required=True)
     for name, does, about in (("list", _list, "show the commands in a guide, without running them"),
@@ -145,7 +145,7 @@ def main(argv=None) -> int:
     s.add_argument("repo", help="the jobs repo, as OWNER/REPO")
     s.add_argument("name", help="the job name that send showed")
     s = sub.add_parser("mcp", help="start the MCP server (your AI app does this for you)")
-    s.set_defaults(does=lambda a: __import__("naom_bridge.server", fromlist=["main"]).main() or 0)
+    s.set_defaults(does=lambda a: __import__("naom_chat_vscode_loop.server", fromlist=["main"]).main() or 0)
     a = p.parse_args(argv)
     try:
         return a.does(a)

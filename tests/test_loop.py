@@ -9,11 +9,11 @@ import pytest
 from mcp import Client, StdioServerParameters
 from mcp.types import ElicitResult
 
-from naom_bridge import check, jobs, runner, task
-from naom_bridge.cli import main
-from naom_bridge.guide import read_steps, this_system
-from naom_bridge.runner import run_steps
-from naom_bridge.source import GuideError, copy_project, find_guide
+from naom_chat_vscode_loop import check, jobs, runner, task
+from naom_chat_vscode_loop.cli import main
+from naom_chat_vscode_loop.guide import read_steps, this_system
+from naom_chat_vscode_loop.runner import run_steps
+from naom_chat_vscode_loop.source import GuideError, copy_project, find_guide
 
 SHELL = "powershell" if this_system() == "windows" else "bash"
 PY = sys.executable.replace("\\", "/")
@@ -86,7 +86,7 @@ def test_goes_back_to_the_main_folder_when_the_guide_says_so(project):
 
 def test_uses_its_own_clean_python(project):
     results = run(project, block("python -c \"import sys; print(sys.prefix)\"", "python -c \"import pytest\""))
-    assert "naom-bridge-python" in results[0].output
+    assert "ncvl-python" in results[0].output
     assert results[1].status == "failed"  # the guide never installed it
 
 
@@ -256,7 +256,7 @@ def test_mcp_server(project, tmp_path, mode, answer, expected):
 
     async def go():
         home = {"HOME": str(tmp_path), "USERPROFILE": str(tmp_path)}
-        params = StdioServerParameters(command=sys.executable, args=["-m", "naom_bridge.cli", "mcp"],
+        params = StdioServerParameters(command=sys.executable, args=["-m", "naom_chat_vscode_loop.cli", "mcp"],
                                        env={**os.environ, **home})
         async with Client(params, elicitation_callback=reply if answer else None, mode=mode) as client:
             assert {t.name for t in (await client.list_tools()).tools} == {

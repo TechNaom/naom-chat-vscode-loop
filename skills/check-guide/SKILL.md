@@ -7,7 +7,7 @@ description: Check that the commands in a project's README or how-to guide reall
 
 1. Call `list_steps` with the project folder, or OWNER/REPO for a public GitHub repo. Show the person which steps will run and which are skipped.
 2. Call `check_guide`. The person must approve the commands in the question they see. If they say no, stop. Never run the same commands another way.
-3. If the tools are missing, ask the person to install the program first: `python -m pip install https://github.com/TechNaom/naom-bridge/archive/refs/heads/main.zip`
+3. If the tools are missing, ask the person to install the program first: `python -m pip install https://github.com/TechNaom/naom-chat-vscode-loop/archive/refs/heads/main.zip`
 4. Read the report. For each step that failed, decide which of these it is, and say so:
    - the guide is wrong or leaves something out
    - the project has a bug

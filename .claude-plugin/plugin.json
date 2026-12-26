@@ -1,14 +1,14 @@
 {
-  "name": "naom-bridge",
-  "displayName": "Naom Bridge",
+  "name": "naom-chat-vscode-loop",
+  "displayName": "Naom Chat VS Code Loop",
   "version": "0.1.0",
   "description": "Lets an AI agent get work done on your own computer: leave a task or a guide check, say yes, and read the answer.",
   "author": {
     "name": "Manohar Papasani",
     "url": "https://github.com/TechNaom"
   },
-  "homepage": "https://github.com/TechNaom/naom-bridge",
-  "repository": "https://github.com/TechNaom/naom-bridge",
+  "homepage": "https://github.com/TechNaom/naom-chat-vscode-loop",
+  "repository": "https://github.com/TechNaom/naom-chat-vscode-loop",
   "license": "MIT",
   "keywords": [
     "mcp",
@@ -18,8 +18,8 @@
     "testing"
   ],
   "mcpServers": {
-    "naom-bridge": {
-      "command": "naom-bridge",
+    "loop": {
+      "command": "naom-chat-vscode-loop",
       "args": [
         "mcp"
       ]

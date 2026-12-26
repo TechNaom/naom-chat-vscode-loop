@@ -14,7 +14,7 @@ description: Write a step by step how-to-use guide for a project, for a complete
    - Other common tasks, as a small table
    - Messages they may see, what each means and what to do
    - How to update
-4. **Test it** with `check_guide` from naom-bridge. Fix the guide until each step passes, or say plainly which step needs a person.
+4. **Test it** with `check_guide` from naom-chat-vscode-loop. Fix the guide until each step passes, or say plainly which step needs a person.
 5. **Report honestly**: which systems you tested, and which you did not.
 
 ## How to write it

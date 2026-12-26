@@ -11,7 +11,7 @@ from .check import HOME, as_markdown, execute, prepared, question
 from .source import GuideError
 
 server = MCPServer(
-    "naom-bridge",
+    "naom-chat-vscode-loop",
     version=__version__,
     instructions=(
         "Connects AI agents with the person's own computers. send_job leaves work for another computer and job_result "
@@ -79,7 +79,7 @@ def check_guide(
                 return "Nothing to run on this system. Use list_steps to see why."
             if not _can_ask(ctx):
                 return ("Nothing was run, because this app cannot show the approval question. "
-                        f'Ask the person to run this in a terminal instead: naom-bridge check "{source}"'
+                        f'Ask the person to run this in a terminal instead: naom-chat-vscode-loop check "{source}"'
                         + (f' --guide "{guide}"' if guide else "") + (f' --section "{section}"' if section else ""))
             if answer.action != "accept" or not answer.data.run:
                 return "The person said no, so nothing was run."

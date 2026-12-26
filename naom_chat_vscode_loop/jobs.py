@@ -97,7 +97,7 @@ def read_result(repo: str, name: str) -> str:
     if path.exists():
         return path.read_text(encoding="utf-8")
     if (folder / "jobs" / f"{name}.json").exists():
-        return "No result yet. On the other computer, run: naom-bridge jobs " + repo
+        return "No result yet. On the other computer, run: naom-chat-vscode-loop jobs " + repo
     raise GuideError(f"No job called {name}")
 
 
